@@ -81,13 +81,13 @@ st.markdown("""
 # 2. CREDENTIALS & OPTIMIZED DATABASE CORE
 # ==========================================
 DB_CONFIG = {
-    "host": "mysql-60fbaae-banerjeeamlanse100-f6ea.h.aivencloud.com",
-    "user": "avnadmin",
-    "port": 11941,
-    "password": "AVNS_A-nTpKUEFdtyFXABkEn",
-    "database": "ProductivityAnalytics"
+    "host": st.secrets["DB_HOST"],
+    "user": st.secrets["DB_USER"],
+    "port": st.secrets["DB_PORT"],
+    "password": st.secrets["DB_PASSWORD"],
+    "database": st.secrets["DB_NAME"]
 }
-GEMINI_KEY = "AIzaSyCY-l3lrIYc3oyCvQ-xywhfwXiEGOLOfcs"
+GEMINI_KEY = st.secrets["GEMINI_KEY"]
 
 if GEMINI_KEY:
     genai.configure(api_key=GEMINI_KEY)
